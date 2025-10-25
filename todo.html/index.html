@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <input type="text" placeholder="enter the task" id="task"/>
+        <button onclick="addTask()">Add task</button>
+    </div>
+    <ul id="tasksList"></ul>
+    <script>
+        onload=function(){
+            loadTasks()
+        }
+        function addTask()
+        {
+            let taskFeild=document.getElementById("task")        
+            if(taskFeild.value==""){
+                alert("enter a task")
+                return false
+            }
+            let existingTasks=getTasksFromStorage()
+            console.log(existingTasks)
+            existingTasks.push(taskFeild.value)
+            console.log(existingTasks)
+            localStorage.setItem("tasks",JSON.stringify(existingTasks))
+            taskFeild.value=""
+            loadTasks()
+        }
+        function getTasksFromStorage()
+        {
+            const tasks=localStorage.getItem("tasks")
+            return tasks? JSON.parse(tasks):[]
+        }
+        function loadTasks(){
+            let tasksList=document.getElementById("tasksList")
+            tasksList.innerHTML=""
+            let existingTasks=getTasksFromStorage()
+            existingTasks.forEach(function                                                                                                          on(i,index){
+                let li=document.createElement("li")
+                li.innerHTML=`
+                    ${i} <button onclick="deleteTask(${index})">Delete</button>
+                `
+            tasksList.appendChild(li)
+            })
+        }
+        function deleteTask(id){
+            console.log(id)
+            let existingTasks=getTasksFromStorage()
+            existingTasks.splice(id,1)
+            localStorage.setItem("tasks",JSON.stringify(existingTasks))
+            loadTasks()
+        }
+        
+    </script>
+    
+</body>
+</html>

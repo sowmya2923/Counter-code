@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <textarea onkeyup="counter()" id="message-feild"></textarea>
+    <div>Number of characters left:<span id="displayCount">10</span></div>
+    <script>
+        function counter(){
+            let messageFeild=document.getElementById("message-feild")
+            console.log(messageFeild.value)
+            if(messageFeild.value.length<10){
+                innerHTML=10-messageFeild.value.length
+            }
+            else{
+                document.getElementById("displayCount").innerHTML="Limit exceeded"
+                messageFeild.value=messageFeild.value.substring(0,10)
+            }
+        }
+    </script>
+</body>
+</html>

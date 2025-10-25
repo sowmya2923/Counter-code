@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //setTimeout(()=>{
+           //// console.log("amazon")},4000)
+         ////setInterval(()=>{
+          //  console.log("flipkart")},2000)
+          //console.log("flipkart")
+          //console.log("meesho")
+         console.log(greet())
+         const promiseObj=new Promise((resolve,reject)=>{
+            const time=Math.random()
+            console.log(time)
+            if(time<0.5){
+                return resolve("success")
+            }
+            else{
+                return reject("something went wrong!!!")
+            }
+         })
+         console.log(promiseObj)
+         async function greet(){
+            console.log("good afternoon")
+         }
+         console.log(greet())
+    </script>
+</body>
+</html>

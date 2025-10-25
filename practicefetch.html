@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div id="doctors"></div>
+    <script>
+        onload=function(){
+            getdata()
+        }
+        function getdata(){
+            fetch("https://doc-back.onrender.com/doctors")
+            .then((res)=>{
+                console.log(res)
+                return res.jsonRes
+            })
+            .then((jsonRes)=>{
+                // console.log(jsonRes)
+                showData(jsonRes)
+            })
+        }
+        function showData(doctorsList){
+            doctorsFeild=document.getElementById("doctors")
+            console.log(doctorsList)
+            doctorsFeild.innerHTML=""
+            doctorsList.map((i)=>{
+                doctorsFeild.innerHTML+=`
+                <div class="card">
+                    <p>Name:${i.name}</p>
+                    <p>Age:${i.age}</p>
+                    <p>Salary:${i.salary}</p>
+                    <p>Specialization:${i.specialization}</p>
+                    <p>Gender:${i.gender}</p>
+                    <button onClick="deletedata(${i.id})">Delete</button>
+                    </div>`
+            })
+        }
+        function deleteData(id){
+            axios.delete(`https://doc-back.onrender.com/doctors/${id}`)
+            .then((res)=>{
+                if(res.status==200){
+                    alert("deleted succesfully")
+                    getdata()
+                }
+                console.log(res)
+            }) 
+        }
+    </script>
+</body>
+</html>

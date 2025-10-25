@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <style>
+        table,th,tr,td{
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 10px;
+        }
+        </style>
+</head>
+<body>
+    <table id="patients">
+
+    </table>
+    <script>
+        onload = function () {
+            getData()
+        }
+        function getData() {
+            fetch("https://doc-back.onrender.com/patients")
+                .then((res) => {
+                    // console.log(res)
+                    return res.json()  //vachina value manakun understand kadu so return in readable json format
+                })
+                .then((jsonRes) => {
+                    // console.log(jsonRes) //vachinna readable ni display chestundi in object la ga 
+                    showData(jsonRes)
+                })
+        }
+        function showData(data){
+            let patientsField=document.getElementById("patients")
+            // console.log(data)
+            patientsField.innerHTML=`
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Weight</th>
+                <th>Gender</th>
+                <th>Diease</th>
+                <th>Doctor Name</th> 
+                <th>Doctors Specialization</th>
+            </tr>`
+            data.map((i)=>{
+                // console.log(i)
+                // console.log(i.name,i.age)
+                patientsField.innerHTML+=
+                `<tr>
+                        <td>${i.name}</td>
+                        <td>${i.age}</td>
+                        <td>${i.weight}</td>
+                        <td>${i.gender}</td>
+                        <td>${i.disease}</td>
+                        <td>${i.doctor.name}</td>
+                        <td>${i.doctor.specialization}</td>  
+                </tr>`
+                    
+            })
+        }
+        
+          
+        </script>
+</body>
+</html>
